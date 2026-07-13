@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Math AI Pro</title>
+    <style>
+        body {
+            background: #121212;
+            color: white;
+            font-family: sans-serif;
+            margin: 0;
+            padding: 10px;
+        }
+        #history {
+            height: 70vh;
+            overflow-y: auto;
+            margin-bottom: 80px;
+        }
+        #result {
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #00ffcc;
+        }
+        #controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #121212;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        #input-row {
+            display: flex;
+            gap: 5px;
+        }
+        #taskInput {
+            flex-grow: 1;
+            padding: 12px;
+            border-radius: 20px;
+            background: #000;
+            color: white;
+            border: 1px solid #444;
+        }
+        button {
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: none;
+            background: #333;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="history">
+        <p>ИИ: Готов к работе.</p>
+    </div>
+    
+    <div id="result"></div>
+
+    <div id="controls">
+        <div id="input-row">
+            <button onclick="toggleMenu()">+</button>
+            <input type="text" id="taskInput" placeholder="Пиши сюда...">
+            <button onclick="solveTask()">></button>
+        </div>
+
+        <div id="actionMenu" style="display: none; margin-top: 5px; padding: 5px;">
+            <button onclick="insert('разбери слово')">Разбор слова</button>
+            <button onclick="insert('правило')">Правило</button>
+            <button onclick="insert('реши задачу')">Реши задачу</button>
+        </div>
+    </div>
+
+    <!-- Подключаем мозг, затем логику -->
+    <script src="brain.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
